@@ -146,6 +146,24 @@ Tutors can publish subjects with `POST /api/final/subjects/{name}` (subject name
 case-insensitive, and added to the tutor profile). Learner directory searches accept the
 `subject` parameter and tutor slot listings return only future, currently unconfirmed slots.
 
+## Acceptance verification
+
+The test suite includes:
+
+- application context startup;
+- learner/tutor registration and wrong-tutor decision rejection;
+- database uniqueness for a confirmed slot;
+- concurrent confirmation of two pending requests for one slot, asserting exactly one succeeds.
+
+Run locally:
+
+```sh
+mvn test
+mvn package
+```
+
+Docker execution and GitHub Actions must be performed where Docker/GitHub runners are available.
+
 ## Verification status
 
 `mvn test` passes three tests: application context, HTTP workflow/ownership, and slot-confirmation
