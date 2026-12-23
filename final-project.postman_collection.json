@@ -1,0 +1,16 @@
+{
+  "info":{"name":"Peer Tutoring Exchange - Final Project","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:8080"},{"key":"tutorToken","value":""},{"key":"learnerToken","value":""}],
+  "item":[
+    {"name":"Register tutor","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/auth/register","body":{"mode":"raw","raw":"{\"email\":\"tutor@example.test\",\"password\":\"password\",\"role\":\"TUTOR\",\"name\":\"Asha\",\"bio\":\"Java tutor\"}"}}},
+    {"name":"Register learner","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/auth/register","body":{"mode":"raw","raw":"{\"email\":\"learner@example.test\",\"password\":\"password\",\"role\":\"LEARNER\"}"}}},
+    {"name":"Create tutor slot","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{tutorToken}}"}],"url":"{{baseUrl}}/api/final/slots","body":{"mode":"raw","raw":"{\"startTime\":\"2030-01-01T10:00:00Z\",\"endTime\":\"2030-01-01T11:00:00Z\"}"}}},
+    {"name":"Find tutors","request":{"method":"GET","url":"{{baseUrl}}/api/final/tutors?subject=java","header":[]}},
+    {"name":"Create request","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{learnerToken}}"}],"url":"{{baseUrl}}/api/final/requests","body":{"mode":"raw","raw":"{\"slotId\":1,\"topic\":\"Java collections\"}"}}},
+    {"name":"Confirm/decline request","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{tutorToken}}"}],"url":"{{baseUrl}}/api/final/requests/1/decision","body":{"mode":"raw","raw":"{\"accept\":true}"}}},
+    {"name":"Cancel request","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{learnerToken}}"}],"url":"{{baseUrl}}/api/final/requests/1/cancel"}},
+    {"name":"Complete request","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{tutorToken}}"}],"url":"{{baseUrl}}/api/final/requests/1/complete"}},
+    {"name":"History","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{learnerToken}}"}],"url":"{{baseUrl}}/api/final/history"}},
+    {"name":"Notifications","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{learnerToken}}"}],"url":"{{baseUrl}}/api/final/notifications"}}
+  ]
+}

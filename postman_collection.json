@@ -1,0 +1,28 @@
+{
+  "info": { "name": "Peer Tutoring Exchange Lab 02", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    {
+      "name": "Create profile",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8080/api/profiles",
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.test\",\n  \"bio\": \"Teaches Java to beginners\",\n  \"subjectTags\": [\"java\"]\n}" } }
+    },
+    {
+      "name": "Create listing",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8080/api/listings",
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Java collections practice\",\n  \"description\": \"Beginner exercises on lists and maps\",\n  \"topicTags\": [\"collections\"],\n  \"ownerId\": 1\n}" } }
+    },
+    { "name": "List profiles", "request": { "method": "GET", "url": "http://localhost:8080/api/profiles" } },
+    { "name": "List listings", "request": { "method": "GET", "url": "http://localhost:8080/api/listings" } },
+    { "name": "Search profiles by tag", "request": { "method": "GET", "url": "http://localhost:8080/api/profiles/search?tag=JAVA" } },
+    { "name": "Search listings by tag", "request": { "method": "GET", "url": "http://localhost:8080/api/listings/search?tag=Collections" } },
+    { "name": "Listings by owner", "request": { "method": "GET", "url": "http://localhost:8080/api/listings/by-owner/1" } },
+    {
+      "name": "Patch profile bio",
+      "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8080/api/profiles/1",
+        "body": { "mode": "raw", "raw": "{ \"bio\": \"Patching only this field\" }" } }
+    }
+  ]
+}
