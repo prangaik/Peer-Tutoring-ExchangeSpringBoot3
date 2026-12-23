@@ -12,4 +12,6 @@ public interface TutorProfileRepository extends JpaRepository<TutorProfile, Long
 
     @Query("select distinct p from TutorProfile p join p.subjectTags t where lower(t) = lower(:tag)")
     List<TutorProfile> findDistinctByTag(@Param("tag") String tag);
+
+    Optional<TutorProfile> findByAccountId(Long accountId);
 }

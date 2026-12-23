@@ -11,6 +11,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 import java.time.Instant;
+import java.util.UUID;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -45,6 +46,8 @@ class FinalProjectWorkflowIntegrationTest {
     }
 
     private String register(String email,String role) throws Exception {
+        int at=email.indexOf('@');
+        email=email.substring(0,at)+"-"+UUID.randomUUID()+email.substring(at);
         MvcResult result=mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\""+email+"\",\"password\":\"password\",\"role\":\""+role+"\"}"))
                 .andExpect(status().isCreated()).andReturn();

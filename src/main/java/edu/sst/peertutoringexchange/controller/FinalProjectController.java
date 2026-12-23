@@ -19,9 +19,10 @@ public class FinalProjectController {
     private final AccountRepository accounts; private final TutorProfileRepository profiles;
     private final TimeSlotRepository slots; private final SessionRequestRepository requests;
     private final ConfirmedSessionRepository confirmed; private final NotificationRepository notifications;
+    private final SubjectRepository subjects;
 
-    public FinalProjectController(AccountRepository accounts,TutorProfileRepository profiles,TimeSlotRepository slots,SessionRequestRepository requests,ConfirmedSessionRepository confirmed,NotificationRepository notifications){
-        this.accounts=accounts;this.profiles=profiles;this.slots=slots;this.requests=requests;this.confirmed=confirmed;this.notifications=notifications;
+    public FinalProjectController(AccountRepository accounts,TutorProfileRepository profiles,TimeSlotRepository slots,SessionRequestRepository requests,ConfirmedSessionRepository confirmed,NotificationRepository notifications,SubjectRepository subjects){
+        this.accounts=accounts;this.profiles=profiles;this.slots=slots;this.requests=requests;this.confirmed=confirmed;this.notifications=notifications;this.subjects=subjects;
     }
 
     private Account current(HttpServletRequest http) {
@@ -52,7 +53,23 @@ public class FinalProjectController {
 
     @GetMapping("/tutors/{tutorId}/slots")
     public List<SlotResponse> tutorSlots(@PathVariable Long tutorId){
-        return slots.findByTutorId(tutorId).stream().map(s->new SlotResponse(s.getId(),s.getStartTime(),s.getEndTime())).toList();
+        var confirmedSlotIds=confirmed.findAll().stream().map(c->c.getSlot().getId()).collect(java.util.stream.Collectors.toSet());
+        return slots.findByTutorId(tutorId).stream()
+                .filter(s->s.getStartTime().isAfter(Instant.now())&&!confirmedSlotIds.contains(s.getId()))
+                .map(s->new SlotResponse(s.getId(),s.getStartTime(),s.getEndTime())).toList();
+    }
+
+    @PostMapping("/subjects/{name}")
+    @Transactional
+    public String publishSubject(@PathVariable String name,HttpServletRequest http){
+        Account tutor=current(http);tutor(tutor);
+        if(name==null||name.trim().isEmpty()||name.trim().length()>40)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"invalid subject");
+        TutorProfile profile=profiles.findByAccountId(tutor.getId()).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"tutor profile not found"));
+        Subject subject=subjects.findByNameIgnoreCase(name.trim()).orElseGet(()->subjects.save(new Subject(name.trim())));
+        profile.getSubjects().add(subject);
+        if(!profile.getSubjectTags().stream().anyMatch(t->t.equalsIgnoreCase(name.trim()))) profile.getSubjectTags().add(name.trim());
+        profiles.save(profile);
+        return subject.getName();
     }
 
     @PostMapping("/requests")

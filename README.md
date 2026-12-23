@@ -142,6 +142,10 @@ docker run --rm -p 8080:8080 peer-tutoring-exchange
 
 CI runs `mvn -B test` on pushes and pull requests.
 
+Tutors can publish subjects with `POST /api/final/subjects/{name}` (subject names are trimmed,
+case-insensitive, and added to the tutor profile). Learner directory searches accept the
+`subject` parameter and tutor slot listings return only future, currently unconfirmed slots.
+
 ## Verification status
 
 `mvn test` passes three tests: application context, HTTP workflow/ownership, and slot-confirmation
